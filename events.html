@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events and Programming · Akihabara Complex · Springfield MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+JP:wght@300;400;700&family=Syne:wght@400;500;700&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0f;--dark:#0f0f1a;--panel:#111118;--card:#16161f;
+  --border:rgba(255,255,255,0.07);--red:#c8152a;--gold:#f5c842;
+  --blue:#2a6fdb;--green:#22a85a;--purple:#9b59f5;--teal:#1ab8a0;
+  --orange:#f07020;--paper:#f2ede4;--muted:#6b6575;--dim:#2a2a38;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:'Syne',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(200,21,42,.02) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.97);border-bottom:2px solid var(--red);backdrop-filter:blur(20px);padding:.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.12em;color:var(--paper);text-decoration:none}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:rgba(242,237,228,.55);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;font-family:'Syne Mono',monospace;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--red)}
+.nav-cta{background:var(--red);color:white;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;padding:.45rem 1.25rem;text-decoration:none;border-radius:2px;transition:background .2s}
+.nav-cta:hover{background:#a00e1e}
+
+/* HERO */
+.hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 60px,rgba(200,21,42,.025) 60px,rgba(200,21,42,.025) 61px)}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(200,21,42,.08) 0%,rgba(168,85,247,.05) 50%,transparent 70%);pointer-events:none}
+.hero-tag{font-family:'Syne Mono',monospace;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;position:relative;z-index:1}
+.hero-tag::before,.hero-tag::after{content:'';width:30px;height:1px;background:var(--red)}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,9vw,8rem);line-height:.9;letter-spacing:.03em;margin-bottom:.5rem;position:relative;z-index:1}
+.hero-h1 .outline{-webkit-text-stroke:1.5px var(--paper);color:transparent}
+.hero-h1 .red{color:var(--red)}
+.hero-jp{font-family:'Noto Serif JP',serif;font-size:.9rem;color:rgba(242,237,228,.3);letter-spacing:.35em;margin-bottom:1.5rem;position:relative;z-index:1;font-weight:300}
+.hero-sub{font-size:1rem;color:rgba(242,237,228,.5);max-width:560px;line-height:1.75;position:relative;z-index:1}
+.hero-sub strong{color:var(--paper)}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--red);overflow:hidden;padding:.6rem 0;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 30s linear infinite}
+.marquee-item{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.15em;color:rgba(255,255,255,.9);padding:0 2rem;display:flex;align-items:center;gap:2rem}
+.marquee-item::after{content:'◆';color:rgba(255,255,255,.3);font-size:.4rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:5rem 2.5rem;position:relative;z-index:1}
+.section-inner{max-width:1100px;margin:0 auto}
+.sec-tag{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4rem);letter-spacing:.04em;line-height:.95;margin-bottom:1rem}
+.sec-sub{font-size:.92rem;color:rgba(242,237,228,.5);max-width:580px;line-height:1.75;margin-bottom:2.5rem}
+.sec-sub strong{color:var(--paper)}
+.section+.section{border-top:1px solid var(--border)}
+
+/* WEEKLY CALENDAR */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--dim);border:2px solid var(--dim);border-radius:4px;overflow:hidden}
+.day-head{background:var(--panel);padding:.65rem .5rem;text-align:center;border-bottom:2px solid var(--dim)}
+.day-name{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;color:var(--paper)}
+.day-vibe{font-family:'Syne Mono',monospace;font-size:.5rem;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+.day-col{background:var(--card);display:flex;flex-direction:column;gap:2px;padding:4px;min-height:300px}
+.ev{border-radius:3px;padding:.45rem .55rem;border-left:3px solid;transition:opacity .15s}
+.ev:hover{opacity:.8}
+.ev-time{font-family:'Syne Mono',monospace;font-size:.5rem;letter-spacing:.04em;opacity:.6;margin-bottom:1px}
+.ev-name{font-size:.7rem;font-weight:500;line-height:1.3}
+.ev-zone{font-size:.56rem;opacity:.55;margin-top:2px;font-family:'Syne Mono',monospace}
+.ev-manga{background:rgba(155,89,245,.12);border-color:#9b59f5;color:#c4a0ff}
+.ev-gaming{background:rgba(42,111,219,.12);border-color:#2a6fdb;color:#7ab3ff}
+.ev-dnd{background:rgba(200,21,42,.12);border-color:#c8152a;color:#ff8a8c}
+.ev-anime{background:rgba(26,184,160,.12);border-color:#1ab8a0;color:#6ee8d4}
+.ev-cafe{background:rgba(245,200,66,.12);border-color:#f5c842;color:#ffd96e}
+.ev-community{background:rgba(34,168,90,.12);border-color:#22a85a;color:#72e0a0}
+.ev-podcast{background:rgba(240,112,32,.12);border-color:#f07020;color:#ffb070}
+.ev-special{background:rgba(242,237,228,.08);border-color:rgba(242,237,228,.35);color:var(--paper)}
+
+/* LEGEND */
+.legend{display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:2rem;align-items:center}
+.leg-label{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.leg-item{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:rgba(242,237,228,.55)}
+.leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+/* PRE-OPENING TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:130px 1fr;gap:0}
+.tl-left{padding:1.5rem 1.5rem 1.5rem 0;border-right:2px solid var(--dim);text-align:right;position:relative}
+.tl-left::after{content:'';position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+.tl-month{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.06em;color:var(--paper);line-height:1}
+.tl-year{font-family:'Syne Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+.tl-right{padding:1.5rem 0 1.5rem 2rem}
+.tl-phase{font-family:'Syne Mono',monospace;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.35rem}
+.tl-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.4rem;line-height:1}
+.tl-desc{font-size:.82rem;color:rgba(242,237,228,.5);line-height:1.7;margin-bottom:.65rem;max-width:620px}
+.tl-desc strong{color:var(--paper)}
+.tl-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tl-tag{font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.06em;padding:.18rem .6rem;border-radius:2px;border:1px solid}
+
+/* GRAND OPENING */
+.go-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.go-day{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.go-head{padding:.7rem .9rem;border-bottom:1px solid var(--border)}
+.go-day-label{font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.go-day-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.05em;line-height:1}
+.go-body{padding:.5rem;flex:1;display:flex;flex-direction:column;gap:.35rem}
+.go-ev{border-radius:3px;padding:.45rem .6rem;border-left:3px solid}
+.go-ev-name{font-size:.72rem;font-weight:500;line-height:1.3;margin-bottom:1px}
+.go-ev-detail{font-family:'Syne Mono',monospace;font-size:.52rem;color:rgba(242,237,228,.45)}
+.featured-day{border:2px solid var(--gold)}
+.featured-day .go-head{background:rgba(245,200,66,.06)}
+.featured-day .go-day-title{color:var(--gold)}
+
+/* MONTHLY EVENTS */
+.monthly-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.month-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.mc-head{padding:.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem}
+.mc-icon{font-size:1.25rem}
+.mc-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;color:var(--paper)}
+.mc-freq{font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.08em;color:var(--muted);margin-left:auto}
+.mc-body{padding:.85rem 1rem}
+.mc-item{font-size:.8rem;color:rgba(242,237,228,.6);padding:.35rem 0;border-bottom:1px solid var(--border);display:flex;gap:.6rem;line-height:1.5}
+.mc-item:last-child{border-bottom:none}
+.mc-item::before{content:'→';color:var(--red);flex-shrink:0;font-size:.7rem;margin-top:1px}
+.mc-item strong{color:var(--paper);font-weight:500}
+
+/* CTA SECTION */
+.cta-section{background:var(--panel);border-top:1px solid var(--border);padding:5rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:18rem;color:rgba(242,237,228,.02);line-height:1;letter-spacing:-.03em;pointer-events:none;user-select:none;white-space:nowrap}
+.cta-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);line-height:.92;letter-spacing:.03em;margin-bottom:1rem;position:relative;z-index:1}
+.cta-sub{font-size:.92rem;color:rgba(242,237,228,.45);max-width:460px;margin:0 auto 2rem;line-height:1.75;position:relative;z-index:1}
+.cta-btn{display:inline-block;background:var(--red);color:white;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.12em;padding:.875rem 2.5rem;text-decoration:none;border-radius:2px;transition:background .2s;position:relative;z-index:1}
+.cta-btn:hover{background:#a00e1e}
+.cta-note{font-family:'Syne Mono',monospace;font-size:.6rem;color:rgba(242,237,228,.2);letter-spacing:.08em;margin-top:1.25rem;position:relative;z-index:1}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:2px solid var(--red);padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;z-index:1}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.12em;color:var(--paper)}
+.foot-logo span{color:var(--red)}
+.foot-copy{font-family:'Syne Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.06em}
+.foot-jp{font-family:'Noto Serif JP',serif;font-size:.7rem;color:rgba(242,237,228,.2);letter-spacing:.1em;font-weight:300}
+
+@media(max-width:900px){
+  .week-grid{grid-template-columns:repeat(4,1fr)}
+  .go-grid{grid-template-columns:repeat(4,1fr)}
+  .monthly-grid{grid-template-columns:1fr}
+  nav{padding:.75rem 1.25rem}
+  .nav-links{display:none}
+  .section{padding:3.5rem 1.25rem}
+}
+@media(max-width:560px){
+  .week-grid{grid-template-columns:repeat(2,1fr)}
+  .go-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AKIHABARA<span>.</span>COMPLEX</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#tiers">Memberships</a>
+    <a href="events.html" class="active">Events</a>
+    <a href="index.html#guest-passes">Guest Passes</a>
+  </div>
+  <a href="index.html#register" class="nav-cta">Become a Founder</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Programming and Events</div>
+  <h1 class="hero-h1">
+    WHAT<br>
+    HAPPENS<br>
+    <span class="red">HERE</span>
+  </h1>
+  <div class="hero-jp">イベントとプログラミング · Springfield MA · 2027</div>
+  <p class="hero-sub">Every week. Every month. Before we even open. The Akihabara Complex is built around <strong>community programming</strong> — not just a building you visit, but a place you come back to.</p>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Anime Screenings</div>
+    <div class="marquee-item">D&D Campaigns</div>
+    <div class="marquee-item">Gaming Tournaments</div>
+    <div class="marquee-item">Cosplay Showcases</div>
+    <div class="marquee-item">Manga Market Days</div>
+    <div class="marquee-item">Live Podcast Recordings</div>
+    <div class="marquee-item">Tabletop Nights</div>
+    <div class="marquee-item">Community Stage Shows</div>
+    <div class="marquee-item">Founding Member Events</div>
+    <div class="marquee-item">Grand Opening Week</div>
+    <div class="marquee-item">Anime Screenings</div>
+    <div class="marquee-item">D&D Campaigns</div>
+    <div class="marquee-item">Gaming Tournaments</div>
+    <div class="marquee-item">Cosplay Showcases</div>
+    <div class="marquee-item">Manga Market Days</div>
+    <div class="marquee-item">Live Podcast Recordings</div>
+    <div class="marquee-item">Tabletop Nights</div>
+    <div class="marquee-item">Community Stage Shows</div>
+    <div class="marquee-item">Founding Member Events</div>
+    <div class="marquee-item">Grand Opening Week</div>
+  </div>
+</div>
+
+<!-- WEEKLY PROGRAMMING -->
+<section class="section" id="weekly">
+  <div class="section-inner">
+    <div class="sec-tag">Recurring Weekly Programming</div>
+    <h2 class="sec-title">Every Week. Same Time. Always On.</h2>
+    <p class="sec-sub">This is the baseline calendar once we open. Every event below runs on the same day and time every single week. <strong>Build your routine around it.</strong></p>
+
+    <div class="legend">
+      <span class="leg-label">Zone key</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#9b59f5"></span>Manga</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#2a6fdb"></span>Pixel Forge</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#c8152a"></span>D&D / Dungeon</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#1ab8a0"></span>Anime Theater</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#f5c842"></span>Cafe Tanuki</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#22a85a"></span>The Commons</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#f07020"></span>Signal Room</span>
+      <span class="leg-item"><span class="leg-dot" style="background:rgba(242,237,228,.35)"></span>Special</span>
+    </div>
+
+    <div class="week-grid">
+      <div class="day-head"><div class="day-name">Monday</div><div class="day-vibe">Soft open</div></div>
+      <div class="day-head"><div class="day-name">Tuesday</div><div class="day-vibe">Tabletop night</div></div>
+      <div class="day-head"><div class="day-name">Wednesday</div><div class="day-vibe">Mid-week anchor</div></div>
+      <div class="day-head"><div class="day-name">Thursday</div><div class="day-vibe">Community night</div></div>
+      <div class="day-head"><div class="day-name">Friday</div><div class="day-vibe">Peak night</div></div>
+      <div class="day-head"><div class="day-name">Saturday</div><div class="day-vibe">Biggest day</div></div>
+      <div class="day-head"><div class="day-name">Sunday</div><div class="day-vibe">Chill close</div></div>
+
+      <!-- MON -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">10am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">11am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">4pm</div><div class="ev-name">Pixel Forge Open</div><div class="ev-zone">Pixel Forge Bar</div></div>
+        <div class="ev ev-anime"><div class="ev-time">7pm</div><div class="ev-name">Monday Anime Drop</div><div class="ev-zone">Theater 01 Shonen</div></div>
+      </div>
+
+      <!-- TUE -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">10am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">11am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">4pm</div><div class="ev-name">Pixel Forge Open</div><div class="ev-zone">Pixel Forge Bar</div></div>
+        <div class="ev ev-dnd"><div class="ev-time">5pm</div><div class="ev-name">Open D&D Night</div><div class="ev-zone">The Dungeon</div></div>
+        <div class="ev ev-dnd"><div class="ev-time">6pm</div><div class="ev-name">Tabletop Open Play</div><div class="ev-zone">Tabletop Rooms A and B</div></div>
+      </div>
+
+      <!-- WED -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">10am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">11am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-anime"><div class="ev-time">6pm + 8:30pm</div><div class="ev-name">Double Feature Wednesday</div><div class="ev-zone">Theaters 01 and 02</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">4pm</div><div class="ev-name">Pixel Forge Open</div><div class="ev-zone">Pixel Forge Bar</div></div>
+        <div class="ev ev-podcast"><div class="ev-time">6pm</div><div class="ev-name">Studio Rental Block</div><div class="ev-zone">Signal Room</div></div>
+      </div>
+
+      <!-- THU -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">10am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">11am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-community"><div class="ev-time">6pm</div><div class="ev-name">Community Night</div><div class="ev-zone">The Commons</div></div>
+        <div class="ev ev-dnd"><div class="ev-time">6pm</div><div class="ev-name">Organized D&D Play</div><div class="ev-zone">The Dungeon</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">5pm</div><div class="ev-name">Pixel Forge Open</div><div class="ev-zone">Pixel Forge Bar</div></div>
+      </div>
+
+      <!-- FRI -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">10am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">11am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">3pm</div><div class="ev-name">Friday Night Gaming</div><div class="ev-zone">Pixel Forge Bar</div></div>
+        <div class="ev ev-anime"><div class="ev-time">7pm + 9:30pm</div><div class="ev-name">Friday Late Screening</div><div class="ev-zone">Theater 02 Seinen</div></div>
+        <div class="ev ev-dnd"><div class="ev-time">6pm</div><div class="ev-name">D&D Night</div><div class="ev-zone">The Dungeon</div></div>
+      </div>
+
+      <!-- SAT -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">9am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">10am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-community"><div class="ev-time">12pm</div><div class="ev-name">Community Market Day</div><div class="ev-zone">The Commons</div></div>
+        <div class="ev ev-anime"><div class="ev-time">2pm / 5pm / 8pm</div><div class="ev-name">Triple Screening Day</div><div class="ev-zone">Theaters 01 and 02</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">3pm</div><div class="ev-name">Tournament Saturday</div><div class="ev-zone">Pixel Forge Bar</div></div>
+        <div class="ev ev-dnd"><div class="ev-time">10am</div><div class="ev-name">All-Day Tabletop</div><div class="ev-zone">Rooms A and B and Dungeon</div></div>
+        <div class="ev ev-special"><div class="ev-time">Varies</div><div class="ev-name">Monthly Featured Event</div><div class="ev-zone">Event Hall</div></div>
+      </div>
+
+      <!-- SUN -->
+      <div class="day-col">
+        <div class="ev ev-cafe"><div class="ev-time">10am</div><div class="ev-name">Cafe Tanuki Open</div><div class="ev-zone">Cafe Tanuki</div></div>
+        <div class="ev ev-manga"><div class="ev-time">11am</div><div class="ev-name">Manga Market Open</div><div class="ev-zone">Level 01 Retail</div></div>
+        <div class="ev ev-anime"><div class="ev-time">1pm + 4pm</div><div class="ev-name">Sunday Matinee</div><div class="ev-zone">Theater 01 Shonen</div></div>
+        <div class="ev ev-dnd"><div class="ev-time">12pm</div><div class="ev-name">Campaign Sunday</div><div class="ev-zone">The Dungeon</div></div>
+        <div class="ev ev-gaming"><div class="ev-time">12pm</div><div class="ev-name">Pixel Forge Open</div><div class="ev-zone">Pixel Forge Bar</div></div>
+        <div class="ev ev-community"><div class="ev-time">3pm</div><div class="ev-name">Creator Showcase</div><div class="ev-zone">The Commons</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTHLY SIGNATURE EVENTS -->
+<section class="section" id="monthly" style="background:var(--panel);">
+  <div class="section-inner">
+    <div class="sec-tag">Monthly Signature Events</div>
+    <h2 class="sec-title">Big Nights. Every Month.</h2>
+    <p class="sec-sub">Beyond the weekly calendar, each month has a signature event that brings the whole community together. These are the nights people plan around.</p>
+
+    <div class="monthly-grid">
+      <div class="month-card">
+        <div class="mc-head"><div class="mc-icon">🎬</div><div class="mc-title">Monthly Premiere Night</div><div class="mc-freq">1x/month</div></div>
+        <div class="mc-body">
+          <div class="mc-item"><strong>Theater 01 event screening</strong> of a new anime film, limited series premiere, or fan-favorite classic. Full house event with reserved seating.</div>
+          <div class="mc-item">Exclusive merch drop tied to the screening. <strong>Founding members get first pick</strong> before general sale.</div>
+          <div class="mc-item">Post-screening discussion panel in The Commons. Community Q&A, fan theories, cosplay encouraged.</div>
+        </div>
+      </div>
+
+      <div class="month-card">
+        <div class="mc-head"><div class="mc-icon">🏆</div><div class="mc-title">Grand Tournament</div><div class="mc-freq">1x/month</div></div>
+        <div class="mc-body">
+          <div class="mc-item"><strong>All-day gaming tournament</strong> at Pixel Forge. Rotating game formats. Prize pool. Live bracket on the big screen.</div>
+          <div class="mc-item">Tabletop tournament runs simultaneously in Rooms A and B. Board games, trading card games, RPG one-shots.</div>
+          <div class="mc-item"><strong>Patron and Shogun members</strong> get early registration access before spots open to the public.</div>
+        </div>
+      </div>
+
+      <div class="month-card">
+        <div class="mc-head"><div class="mc-icon">🎭</div><div class="mc-title">Cosplay Showcase</div><div class="mc-freq">1x/month</div></div>
+        <div class="mc-body">
+          <div class="mc-item">The Commons main stage hosts the monthly cosplay showcase. <strong>Open to all skill levels.</strong> Categories for beginners, intermediate, and advanced.</div>
+          <div class="mc-item">Judged by community vote and guest judges. Prizes for each category including store credit and membership upgrades.</div>
+          <div class="mc-item">Photographer on site. <strong>All participants get their photos</strong> shared on the Akihabara social accounts.</div>
+        </div>
+      </div>
+
+      <div class="month-card">
+        <div class="mc-head"><div class="mc-icon">📚</div><div class="mc-title">Manga Market Day</div><div class="mc-freq">1x/month</div></div>
+        <div class="mc-body">
+          <div class="mc-item">Expanded market day with <strong>special vendor tables</strong> in The Commons alongside the regular manga marketplace. Independent artists, collectors, and small presses.</div>
+          <div class="mc-item">New rare collection drops in the Manga South rare section. <strong>Members get 30-minute early access</strong> before the floor opens.</div>
+          <div class="mc-item">Author and artist signings when available. Book club discussion in the afternoon.</div>
+        </div>
+      </div>
+
+      <div class="month-card">
+        <div class="mc-head"><div class="mc-icon">🎙️</div><div class="mc-title">Live Podcast Night</div><div class="mc-freq">1x/month</div></div>
+        <div class="mc-body">
+          <div class="mc-item">A local or regional anime, gaming, or pop culture podcast records <strong>live in the Signal Room</strong> with a studio audience in The Commons watching via live feed.</div>
+          <div class="mc-item">Audience participation built in. Q&A segment, community discussions, special guests.</div>
+          <div class="mc-item">Open call for local creators to apply to record their show live. <strong>Signal Room time donated</strong> to one creator per month.</div>
+        </div>
+      </div>
+
+      <div class="month-card">
+        <div class="mc-head"><div class="mc-icon">🐉</div><div class="mc-title">Epic Campaign Weekend</div><div class="mc-freq">1x/month</div></div>
+        <div class="mc-body">
+          <div class="mc-item"><strong>Saturday and Sunday D&D marathon</strong> in The Dungeon. Two-day campaign run by guest Dungeon Masters. Pre-registration required. 20 spots per campaign.</div>
+          <div class="mc-item">Beginner-friendly one-shot runs Friday evening for people who have never played. DM provided, characters provided, just show up.</div>
+          <div class="mc-item">Rare and vintage <strong>tabletop miniatures displayed</strong> in the Manga Gallery for the weekend. Community show-and-tell.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-OPENING TIMELINE -->
+<section class="section" id="preopening">
+  <div class="section-inner">
+    <div class="sec-tag">Pre-Opening Events · 2025 to 2027</div>
+    <h2 class="sec-title">Before the Doors Open.</h2>
+    <p class="sec-sub">The Akihabara Complex starts building community long before 2027. These events are for founding members first. Every one of them is a milestone on the way to opening day.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">June 2025</div><div class="tl-year">Now</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--red)">Phase 1 · Campaign Launch</div>
+          <div class="tl-title">Founding Member Campaign Goes Live</div>
+          <div class="tl-desc">The signup page opens. <strong>First 500 founding members lock in their rate forever.</strong> Posted everywhere. Every signup is proof that Springfield wants this.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--red);border-color:rgba(200,21,42,.35)">Online</span><span class="tl-tag" style="color:var(--muted);border-color:var(--dim)">Free</span><span class="tl-tag" style="color:var(--gold);border-color:rgba(245,200,66,.35)">Key milestone</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">August 2025</div><div class="tl-year">Month 3</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--purple)">Phase 1 · Community</div>
+          <div class="tl-title">First Founding Member Gathering</div>
+          <div class="tl-desc">The first founding member event. We share the floor plan, the 3D model, and the vision online and in person for those who can make it. You give us feedback on programming priorities. This is how the community starts.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--purple);border-color:rgba(155,89,245,.35)">In-person</span><span class="tl-tag" style="color:var(--muted);border-color:var(--dim)">Founders only</span><span class="tl-tag" style="color:var(--green);border-color:rgba(34,168,90,.35)">Press invited</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">October 2025</div><div class="tl-year">Month 5</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--blue)">Phase 2 · Activation</div>
+          <div class="tl-title">Pop-Up Manga Market</div>
+          <div class="tl-desc">One-day pop-up manga and anime merch market in Springfield. <strong>Founding members get a 30-minute early access window</strong> before doors open to the public. We test the retail concept, generate revenue, and prove the demand is real.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--blue);border-color:rgba(42,111,219,.35)">Pop-up</span><span class="tl-tag" style="color:var(--gold);border-color:rgba(245,200,66,.35)">Revenue generating</span><span class="tl-tag" style="color:var(--green);border-color:rgba(34,168,90,.35)">Public + members</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">December 2025</div><div class="tl-year">Month 7</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--teal)">Phase 2 · Community</div>
+          <div class="tl-title">Holiday Founding Member Gathering</div>
+          <div class="tl-desc">Annual holiday event for all founding members. Construction update, team introductions, and a real celebration of the community that made this happen. <strong>Shogun members get a private dinner with The Founder</strong> before the main gathering.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--teal);border-color:rgba(26,184,160,.35)">All founders</span><span class="tl-tag" style="color:var(--gold);border-color:rgba(245,200,66,.35)">Shogun VIP dinner</span><span class="tl-tag" style="color:var(--purple);border-color:rgba(155,89,245,.35)">Annual tradition</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">March 2026</div><div class="tl-year">Month 10</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--orange)">Phase 3 · Construction</div>
+          <div class="tl-title">Ground Breaking Ceremony</div>
+          <div class="tl-desc">Public ground breaking at 415 Cooley Street. City officials, press, and founding members all on site. <strong>B&B Construction breaks ground.</strong> The complex becomes physically real. Founding members who attend receive a commemorative item.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--orange);border-color:rgba(240,112,32,.35)">Major milestone</span><span class="tl-tag" style="color:var(--green);border-color:rgba(34,168,90,.35)">Press event</span><span class="tl-tag" style="color:var(--red);border-color:rgba(200,21,42,.35)">City officials</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">Fall 2026</div><div class="tl-year">Month 16</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--gold)">Phase 3 · VIP</div>
+          <div class="tl-title">Shogun Soft Launch Walkthrough</div>
+          <div class="tl-desc">Private guided walkthrough of the nearly-complete complex for <strong>Shogun founding members only.</strong> The Founder leads the tour personally. Every zone set up, no public access yet. This is the perk you paid $500 for. The moment you walk through those doors first.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--gold);border-color:rgba(245,200,66,.35)">Shogun only</span><span class="tl-tag" style="color:var(--purple);border-color:rgba(155,89,245,.35)">75 spots</span><span class="tl-tag" style="color:var(--teal);border-color:rgba(26,184,160,.35)">Filmed</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-month">Early 2027</div><div class="tl-year">Month 20</div></div>
+        <div class="tl-right">
+          <div class="tl-phase" style="color:var(--green)">Phase 4 · Soft Launch</div>
+          <div class="tl-title">All Founding Member Soft Launch</div>
+          <div class="tl-desc">Full complex soft launch for <strong>all founding members.</strong> Every zone open. No public access. You spend 3 to 4 hours inside and tell us what works and what we missed. The most important feedback session before opening day.</div>
+          <div class="tl-tags"><span class="tl-tag" style="color:var(--green);border-color:rgba(34,168,90,.35)">All founders</span><span class="tl-tag" style="color:var(--red);border-color:rgba(200,21,42,.35)">Limited capacity</span><span class="tl-tag" style="color:var(--gold);border-color:rgba(245,200,66,.35)">Before public opening</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GRAND OPENING WEEK -->
+<section class="section" id="grandopening" style="background:var(--panel);">
+  <div class="section-inner">
+    <div class="sec-tag">Grand Opening Week · 2027</div>
+    <h2 class="sec-title">Seven Days. Every Zone. One Week.</h2>
+    <p class="sec-sub">The grand opening is not a single event. It is a full week of programming where every zone gets its moment and every community gets a day built around them.</p>
+
+    <div class="go-grid">
+
+      <div class="go-day featured-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 1 · Friday</div>
+          <div class="go-day-title">Grand Opening</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-special" style="border-color:var(--gold);background:rgba(245,200,66,.07)"><div class="go-ev-name">Founding Member VIP Hour</div><div class="go-ev-detail">10am · 1 hour before public · All founders first</div></div>
+          <div class="go-ev ev-special"><div class="go-ev-name">Ribbon Cutting Ceremony</div><div class="go-ev-detail">11am · All zones · Press and city officials</div></div>
+          <div class="go-ev ev-manga"><div class="go-ev-name">Manga Market Grand Open</div><div class="go-ev-detail">11am · Opening day limited items</div></div>
+          <div class="go-ev ev-community"><div class="go-ev-name">Opening Night Celebration</div><div class="go-ev-detail">7pm · The Commons · Live DJ</div></div>
+        </div>
+      </div>
+
+      <div class="go-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 2 · Saturday</div>
+          <div class="go-day-title">Manga Day</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-manga"><div class="go-ev-name">Manga Market All Day</div><div class="go-ev-detail">10am to 10pm · Signings and exclusives</div></div>
+          <div class="go-ev ev-community"><div class="go-ev-name">Cosplay Showcase</div><div class="go-ev-detail">2pm · The Commons · Open to all</div></div>
+          <div class="go-ev ev-anime"><div class="go-ev-name">Anime Marathon</div><div class="go-ev-detail">12pm, 4pm, 8pm · Theaters 01 and 02</div></div>
+          <div class="go-ev ev-gaming"><div class="go-ev-name">Pixel Forge Launch Night</div><div class="go-ev-detail">6pm · Tournament and prizes · 21+</div></div>
+        </div>
+      </div>
+
+      <div class="go-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 3 · Sunday</div>
+          <div class="go-day-title">Family Day</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-anime"><div class="go-ev-name">All-Ages Anime Matinee</div><div class="go-ev-detail">1pm and 4pm · Theater 01 · Free entry</div></div>
+          <div class="go-ev ev-dnd"><div class="go-ev-name">Learn to Play D&D</div><div class="go-ev-detail">12pm · The Dungeon · Beginners welcome</div></div>
+          <div class="go-ev ev-cafe"><div class="go-ev-name">Cafe Tanuki Brunch</div><div class="go-ev-detail">10am · Special opening menu</div></div>
+        </div>
+      </div>
+
+      <div class="go-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 4 · Monday</div>
+          <div class="go-day-title">Creator Day</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-podcast"><div class="go-ev-name">Signal Room Open House</div><div class="go-ev-detail">12pm · Free studio tours all day</div></div>
+          <div class="go-ev ev-podcast"><div class="go-ev-name">Live Podcast Recording</div><div class="go-ev-detail">6pm · Audience seats available</div></div>
+          <div class="go-ev ev-community"><div class="go-ev-name">Creator Networking</div><div class="go-ev-detail">7pm · The Commons</div></div>
+        </div>
+      </div>
+
+      <div class="go-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 5 · Tuesday</div>
+          <div class="go-day-title">Tabletop Day</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-dnd"><div class="go-ev-name">D&D Tournament</div><div class="go-ev-detail">12pm · The Dungeon · Prizes</div></div>
+          <div class="go-ev ev-dnd"><div class="go-ev-name">Board Game Takeover</div><div class="go-ev-detail">2pm · Rooms A and B · Open play</div></div>
+          <div class="go-ev ev-gaming"><div class="go-ev-name">Pixel Forge Open</div><div class="go-ev-detail">4pm to midnight</div></div>
+        </div>
+      </div>
+
+      <div class="go-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 6 · Wednesday</div>
+          <div class="go-day-title">Anime Night</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-anime"><div class="go-ev-name">Premiere Screening</div><div class="go-ev-detail">7pm · Theater 01 · Special film</div></div>
+          <div class="go-ev ev-anime"><div class="go-ev-name">Seinen Late Night</div><div class="go-ev-detail">9:30pm · Theater 02 · 21+ bar open</div></div>
+          <div class="go-ev ev-gaming"><div class="go-ev-name">Pixel Forge Late Night</div><div class="go-ev-detail">8pm to 2am · Bar specials</div></div>
+        </div>
+      </div>
+
+      <div class="go-day">
+        <div class="go-head">
+          <div class="go-day-label">Day 7 · Thursday</div>
+          <div class="go-day-title">Community Night</div>
+        </div>
+        <div class="go-body">
+          <div class="go-ev ev-community"><div class="go-ev-name">Founding Member Thank-You</div><div class="go-ev-detail">6pm · The Commons · All founders</div></div>
+          <div class="go-ev ev-special"><div class="go-ev-name">The Founder Addresses Founders</div><div class="go-ev-detail">7pm · What we built. What comes next.</div></div>
+          <div class="go-ev ev-community"><div class="go-ev-name">Regular Programming Begins</div><div class="go-ev-detail">9pm · All zones · Week 2 starts</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg">2027</div>
+  <div class="sec-tag" style="justify-content:center;margin-bottom:1rem;">Be Here From the Start</div>
+  <h2 class="cta-h2">Founding members<br>get in <span style="color:var(--red);">first.</span></h2>
+  <p class="cta-sub">Every pre-opening event, the soft launch, Day 1 of grand opening week — founding members are first through the door every single time.</p>
+  <a href="index.html#tiers" class="cta-btn">Claim Your Founding Spot</a>
+  <p class="cta-note">500 spots total · Rate locked forever · No activation fee · Cancel anytime</p>
+</section>
+
+<footer>
+  <div class="foot-logo">AKIHABARA<span>.</span>COMPLEX</div>
+  <div class="foot-jp">秋葉原コンプレックス · 2027</div>
+  <div class="foot-copy">© 2025 Akihabara District Holdings LLC · 415 Cooley St · Springfield MA</div>
+</footer>
+
+</body>
+</html>
